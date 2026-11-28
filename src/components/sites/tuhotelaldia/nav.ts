@@ -43,4 +43,8 @@ export const footerLinks = [
   { label: "Política de privacidad", href: "/politica-de-privacidad" },
 ];
 
-export const ASSET = (name: string) => `/sites/tuhotelaldia/${name}`;
+/** Sub-folder the site is served from (empty on its own domain). */
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+/** next/image does not add basePath to plain string sources, so add it here. */
+export const ASSET = (name: string) => `${BASE_PATH}/sites/tuhotelaldia/${name}`;
