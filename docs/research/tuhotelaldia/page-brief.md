@@ -47,3 +47,18 @@ until `scripts/download-tuhotelaldia-assets.sh` is run from a machine the server
 ## Not verifiable (no desktop view of the source)
 Desktop layout, section backgrounds, icons, tab/carousel styling and spacing are reconstructions
 in the Helix3 style, not measured. Only the mobile header/share block/footer was compared with a real screenshot.
+
+## Optimisation (Lighthouse, mobile, local production build)
+| Page | Before (perf/a11y/BP/SEO) | After |
+|---|---|---|
+| `/` | 87 / 96 / 100 / 91 | 99 / 100 / 100 / 100 |
+| `/servicios/principales` | 96 / 96 / 100 / 100 | 97 / 100 / 100 / 100 |
+| `/planes` | 96 / 94 / 100 / 100 | 96 / 100 / 100 / 100 |
+| `/nosotros/testimonios` | 98 / 96 / 100 / 100 | 97 / 100 / 100 / 100 |
+| `/contacto` | 95 / 96 / 100 / 100 | 97 / 100 / 100 / 100 |
+
+Changes: per-page title/description/canonical (`seo.ts` → `pageMeta`), Open Graph/Twitter preview
+(`public/opengraph-image.jpg`), schema.org ProfessionalService JSON-LD, `robots.txt`, `sitemap.xml`,
+favicon/apple icon from the logo mark, descriptive image alts, responsive `sizes`, AVIF/WebP,
+fewer font weights, `preload` instead of the deprecated `priority`, WCAG AA contrast fixes, heading order.
+SITE_URL is `https://tuhotelaldia.com`; change it in `seo.ts` if the site is published elsewhere.

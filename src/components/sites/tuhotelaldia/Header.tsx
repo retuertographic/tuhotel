@@ -43,7 +43,8 @@ export function Header() {
             alt="Tu Hotel al Día - Gestión Hotelera Online"
             width={582}
             height={139}
-            priority
+            preload
+            sizes="250px"
             className="h-auto w-[220px] sm:w-[250px]"
           />
         </Link>

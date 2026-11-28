@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/components/sites/tuhotelaldia/seo";
 import Image from "next/image";
 import { ShareSection } from "@/components/sites/tuhotelaldia/ShareSection";
 import { ASSET } from "@/components/sites/tuhotelaldia/nav";
 import { Container, SectionHeading } from "@/components/sites/tuhotelaldia/primitives";
 
-export const metadata: Metadata = { title: "Nuestro Equipo" };
+export const metadata: Metadata = pageMeta("Nuestro Equipo", "Profesionales del sector hotelero especializados en Revenue Management y comercialización online. Conoce a Pepa Ruiz, socia fundadora.", "/nosotros/nuestro-equipo");
 
 export default function Page() {
   return (
@@ -16,6 +17,8 @@ export default function Page() {
             alt="Equipo de Tu Hotel al Día atendiendo a un cliente"
             width={900}
             height={400}
+            sizes="(min-width: 1170px) 1140px, 100vw"
+            preload
             className="mb-16 aspect-[9/4] w-full object-cover"
           />
           <SectionHeading as="h1" title="NUESTRO EQUIPO" />

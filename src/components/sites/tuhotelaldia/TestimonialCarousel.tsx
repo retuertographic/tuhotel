@@ -32,7 +32,7 @@ export function TestimonialCarousel({ items, interval = 7000 }: { items: Testimo
               i === index ? "opacity-100" : "pointer-events-none opacity-0",
             )}
           >
-            <blockquote className="text-[20px] font-light italic leading-[1.7] text-[#999] md:text-[24px]">
+            <blockquote className="text-[20px] font-light italic leading-[1.7] text-[#6e6e6e] md:text-[24px]">
               {t.quote}
             </blockquote>
             <figcaption className="mt-7 font-heading text-[16px] font-bold uppercase tracking-[0.5px] text-soft">

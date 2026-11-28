@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/components/sites/tuhotelaldia/seo";
 import { Container, PageTitle } from "@/components/sites/tuhotelaldia/primitives";
 
-export const metadata: Metadata = { title: "10 Razones" };
+export const metadata: Metadata = pageMeta("10 Razones", "10 razones para contratar Tu Hotel al Día: rentabilidad, cercanía, ahorro, disponibilidad, experiencia hotelera y sin permanencia.", "/nosotros/10-razones");
 
 const reasons: { title: string; text: string[] }[] = [
   {

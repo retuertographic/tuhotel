@@ -17,7 +17,7 @@ export function Footer() {
           href="https://retuertographicdesign.com/"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-normal text-[#9a9a9a] underline-offset-4 hover:text-white hover:underline"
+          className="font-normal text-[#d4d4d4] underline-offset-4 hover:text-white hover:underline"
         >
           Retuerto Graphic Design
         </a>

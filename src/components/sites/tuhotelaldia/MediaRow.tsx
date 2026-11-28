@@ -19,9 +19,10 @@ export function MediaRow({
       {image && (
         <Image
           src={ASSET(image)}
-          alt="Image"
+          alt={title}
           width={900}
           height={400}
+          sizes="(min-width: 1170px) 555px, (min-width: 768px) 50vw, 100vw"
           className={cn("aspect-[9/4] w-full object-cover", reverse && "md:order-2")}
         />
       )}

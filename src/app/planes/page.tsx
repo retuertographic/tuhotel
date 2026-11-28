@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/components/sites/tuhotelaldia/seo";
 import { BarChart3, Eye, FileText, Heart, Layers, Megaphone, MessageSquare, Network, Tag } from "lucide-react";
 import { PlanCard } from "@/components/sites/tuhotelaldia/PlanCard";
 import { planesPagePlans } from "@/components/sites/tuhotelaldia/content";
 import { BrandButton, Container, SectionHeading } from "@/components/sites/tuhotelaldia/primitives";
 
-export const metadata: Metadata = { title: "Planes" };
+export const metadata: Metadata = pageMeta("Planes", "Planes de gestión hotelera BASE, PLUS y PREMIUM desde 250 €/mes. Revenue Management, gestión de canales, marketing y reputación online a tu medida.", "/planes");
 
 const included = [
   {
@@ -66,7 +67,7 @@ export default function Page() {
           />
           <div className="grid items-stretch gap-8 lg:grid-cols-3">
             {planesPagePlans.map((p) => (
-              <PlanCard key={p.name} plan={p} ctaLabel="Contacto" ctaHref="/contacto" />
+              <PlanCard key={p.name} plan={p} ctaLabel="Contacto" ctaHref="/contacto" headingLevel="h2" />
             ))}
           </div>
           <p className="mt-12 text-center text-[15px]">

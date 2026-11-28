@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/components/sites/tuhotelaldia/seo";
 import Image from "next/image";
 import { ShareSection } from "@/components/sites/tuhotelaldia/ShareSection";
 import { allTestimonials } from "@/components/sites/tuhotelaldia/content";
 import { ASSET } from "@/components/sites/tuhotelaldia/nav";
 import { BrandButton, Container, PageTitle } from "@/components/sites/tuhotelaldia/primitives";
 
-export const metadata: Metadata = { title: "Testimonios" };
+export const metadata: Metadata = pageMeta("Testimonios", "Opiniones de hoteles y alojamientos que trabajan con Tu Hotel al Día: Hotel Andorra, Hotel Médano, Hotel Zentral Center y más casos de éxito.", "/nosotros/testimonios");
 
 export default function Page() {
   return (
@@ -20,6 +21,7 @@ export default function Page() {
                 alt=""
                 width={300}
                 height={300}
+                sizes="90px"
                 className="size-[90px] shrink-0 object-contain"
               />
               <div>

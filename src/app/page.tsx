@@ -51,7 +51,7 @@ export default function Home() {
           </p>
           <p className="mt-5 text-[17px] font-normal leading-[1.8] text-ink">
             Ofrecemos un trato personalizado. Adaptamos nuestros servicios a cada necesidad con el objetivo de mantener{" "}
-            <strong className="font-semibold text-brand">TU HOTEL AL DÍA</strong>.
+            <strong className="font-medium text-brand">TU HOTEL AL DÍA</strong>.
           </p>
         </Container>
       </section>
@@ -78,7 +78,7 @@ export default function Home() {
                   href="/servicios/principales"
                   className="mt-6 font-heading text-[14px] font-bold uppercase tracking-[1px] text-brand hover:text-brand-dark"
                 >
-                  Más
+                  Más<span className="sr-only"> sobre {title.toLowerCase()}</span>
                 </Link>
               </article>
             ))}

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/components/sites/tuhotelaldia/seo";
 import Link from "next/link";
 import { footerLinks, mainNav } from "@/components/sites/tuhotelaldia/nav";
 import { Container, PageTitle } from "@/components/sites/tuhotelaldia/primitives";
 
-export const metadata: Metadata = { title: "Sitemap" };
+export const metadata: Metadata = pageMeta("Sitemap", "Mapa del sitio web de Tu Hotel al Día.", "/sitemap");
 
 const linkCls = "text-body transition-colors hover:text-brand";
 

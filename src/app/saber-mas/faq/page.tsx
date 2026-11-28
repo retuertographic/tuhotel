@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/components/sites/tuhotelaldia/seo";
 import { Faq } from "@/components/sites/tuhotelaldia/Faq";
 import { ShareSection } from "@/components/sites/tuhotelaldia/ShareSection";
 import { Container, PageTitle } from "@/components/sites/tuhotelaldia/primitives";
 
-export const metadata: Metadata = { title: "FAQ" };
+export const metadata: Metadata = pageMeta("FAQ", "Preguntas frecuentes sobre nuestros servicios de distribución y Revenue Management: herramientas, privacidad, permanencia y forma de trabajo.", "/saber-mas/faq");
 
 export default function Page() {
   return (

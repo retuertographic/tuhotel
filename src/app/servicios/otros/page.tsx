@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/components/sites/tuhotelaldia/seo";
 import { MediaRow } from "@/components/sites/tuhotelaldia/MediaRow";
 import { ShareSection } from "@/components/sites/tuhotelaldia/ShareSection";
 import { Container, PageTitle } from "@/components/sites/tuhotelaldia/primitives";
 
-export const metadata: Metadata = { title: "Otros" };
+export const metadata: Metadata = pageMeta("Otros", "Otros servicios para alojamientos: diseño web, gestión de reservas y reputación online. Dominio, hosting, SEO, rooming list y respuesta a reviews.", "/servicios/otros");
 
 export default function Page() {
   return (
