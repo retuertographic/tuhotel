@@ -62,3 +62,8 @@ Changes: per-page title/description/canonical (`seo.ts` → `pageMeta`), Open Gr
 favicon/apple icon from the logo mark, descriptive image alts, responsive `sizes`, AVIF/WebP,
 fewer font weights, `preload` instead of the deprecated `priority`, WCAG AA contrast fixes, heading order.
 SITE_URL is `https://tuhotelaldia.com`; change it in `seo.ts` if the site is published elsewhere.
+
+## Contact form → WhatsApp
+`ContactForm.tsx` validates the form and opens `https://wa.me/34630046240` with the enquiry pre-written
+(name, email, optional phone, subject, message). The visitor taps send in WhatsApp; the static site
+cannot send messages by itself. Change the number in `CONTACT_WHATSAPP`.

@@ -2,16 +2,21 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { WhatsappIcon } from "./SocialIcons";
+
+/** WhatsApp number that receives the contact form (international format, digits only). */
+export const CONTACT_WHATSAPP = "34630046240";
 
 const field =
   "w-full border border-[#ddd] bg-white px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-[#aaa] focus:border-brand";
 
 /**
- * The source form posts to a Joomla extension. This clone has no mail backend,
- * so submitting validates the form and opens the visitor's mail client.
+ * The site is static (no mail backend). Submitting validates the form and opens
+ * WhatsApp with the enquiry pre-written to CONTACT_WHATSAPP; the visitor taps send.
  */
 export function ContactForm() {
   const [error, setError] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -32,15 +37,22 @@ export function ContactForm() {
     }
     setError(null);
 
-    const body = [
-      `Nombre: ${get("nombre")} ${get("apellidos")}`.trim(),
-      `Email: ${get("email")}`,
+    const text = [
+      "*Nueva consulta desde tuhotelaldia.com*",
+      "",
+      `*Nombre:* ${`${get("nombre")} ${get("apellidos")}`.trim()}`,
+      `*Email:* ${get("email")}`,
+      ...(get("telefono") ? [`*Teléfono:* ${get("telefono")}`] : []),
+      `*Asunto:* ${get("asunto") || "Consulta desde la web"}`,
       "",
       get("mensaje"),
     ].join("\n");
-    window.location.href = `mailto:info@tuhotelaldia.com?subject=${encodeURIComponent(
-      get("asunto") || "Consulta desde la web",
-    )}&body=${encodeURIComponent(body)}`;
+    const url = `https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(text)}`;
+    // "noopener" in window.open() makes it return null even on success, so cut the opener by hand.
+    const win = window.open(url, "_blank");
+    if (win) win.opener = null;
+    else window.location.href = url; // popup blocked: continue in this tab
+    setSent(true);
   }
 
   return (
@@ -61,10 +73,14 @@ export function ContactForm() {
           <input name="email" type="email" required placeholder="Email *" className={field} autoComplete="email" />
         </label>
         <label className="block">
-          <span className="sr-only">Asunto</span>
-          <input name="asunto" placeholder="Asunto" className={field} />
+          <span className="sr-only">Teléfono</span>
+          <input name="telefono" type="tel" placeholder="Teléfono" className={field} autoComplete="tel" />
         </label>
       </div>
+      <label className="block">
+        <span className="sr-only">Asunto</span>
+        <input name="asunto" placeholder="Asunto" className={field} />
+      </label>
       <label className="block">
         <span className="sr-only">Mensaje</span>
         <textarea name="mensaje" required rows={7} placeholder="Mensaje *" className={field} />
@@ -98,10 +114,23 @@ export function ContactForm() {
       )}
       <button
         type="submit"
-        className="border-2 border-brand bg-brand px-10 py-3 font-heading text-[14px] font-bold uppercase tracking-[1px] text-white transition-colors hover:bg-brand-dark"
+        className="inline-flex items-center gap-2.5 border-2 border-brand bg-brand px-8 py-3 font-heading text-[14px] font-bold uppercase tracking-[1px] text-white transition-colors hover:bg-brand-dark"
       >
-        Enviar
+        <WhatsappIcon className="size-5" />
+        Enviar por WhatsApp
       </button>
+      <p className="text-[13px] leading-[1.6]">
+        Se abrirá WhatsApp con tu mensaje ya escrito. Solo tienes que pulsar enviar.
+      </p>
+      {sent && (
+        <p role="status" className="text-[14px] font-medium text-ink">
+          ¿No se ha abierto WhatsApp?{" "}
+          <a href={`https://wa.me/${CONTACT_WHATSAPP}`} target="_blank" rel="noopener noreferrer" className="text-brand underline">
+            Escríbenos aquí
+          </a>{" "}
+          o llámanos al 0034 922 714 386.
+        </p>
+      )}
     </form>
   );
 }
