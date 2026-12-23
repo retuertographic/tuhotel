@@ -12,7 +12,7 @@ const GREEN = "#abc453";
 
 /** The source page uses a 970px Bootstrap container (940px of content). */
 function Wrap({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn("mx-auto w-full max-w-[970px] px-[15px]", className)}>{children}</div>;
+  return <div className={cn("mx-auto w-full max-w-[1140px] px-[15px]", className)}>{children}</div>;
 }
 
 const services = [
@@ -38,10 +38,10 @@ const services = [
 ];
 
 const pillarCards = [
-  { label: "ESTUDIO", color: MAGENTA, Icon: LaptopIcon, glyph: "w-[92px]" },
-  { label: "RESULTADOS", color: DARK, Icon: SignalIcon, glyph: "w-[86px]" },
-  { label: "GESTIÓN", color: DARK, Icon: GearsIcon, glyph: "w-[94px]" },
-  { label: "SIN COMISIONES", color: MAGENTA, Icon: MoneyIcon, glyph: "w-[92px]" },
+  { label: "ESTUDIO", color: MAGENTA, Icon: LaptopIcon, glyph: "w-[109px]" },
+  { label: "RESULTADOS", color: DARK, Icon: SignalIcon, glyph: "w-[101px]" },
+  { label: "GESTIÓN", color: DARK, Icon: GearsIcon, glyph: "w-[111px]" },
+  { label: "SIN COMISIONES", color: MAGENTA, Icon: MoneyIcon, glyph: "w-[109px]" },
 ];
 
 // Texts exactly as published on tuhotelaldia.com.
@@ -85,15 +85,15 @@ export default function Home() {
 
       {/* Hero: intro + three service boxes over the door-hanger photo */}
       <section
-        className="relative bg-cover bg-top lg:min-h-[725px]"
+        className="relative bg-cover bg-top lg:min-h-[856px]"
         style={{ backgroundImage: `url(${ASSET("fondo-inicio.jpg")})` }}
       >
         <div
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.86)_45%,rgba(255,255,255,0.45)_100%)]"
         />
-        <Wrap className="relative pb-[110px] pt-[45px] text-[14px] font-normal leading-[21px] text-[#333]">
-          <div className="space-y-[13px]">
+        <Wrap className="relative pb-[130px] pt-[53px] text-[16px] font-normal leading-[25px] text-[#333]">
+          <div className="space-y-[15px]">
             <p>
               La distribución digital hotelera ha venido para quedarse, transformando los sistemas de venta estáticos,
               por una comercialización dinámica y evolutiva.
@@ -113,17 +113,17 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-[47px] grid items-start gap-[26px] md:grid-cols-3">
+          <div className="mt-[55px] grid items-start gap-[31px] md:grid-cols-3">
             {services.map(({ title, color, items }) => (
               <div key={title} className="flex flex-col items-center">
                 <h2
-                  className="flex h-[62px] w-full items-center justify-center px-3 text-center font-sans text-[16px] font-medium uppercase text-white"
+                  className="flex h-[73px] w-full items-center justify-center px-3 text-center font-sans text-[19px] font-medium uppercase text-white"
                   style={{ backgroundColor: color }}
                 >
                   {title}
                 </h2>
                 <ul
-                  className="mt-2 w-full space-y-[13px] px-6 pb-5 pt-[21px] text-center text-[13px] leading-[21px] text-white"
+                  className="mt-2 w-full space-y-[15px] px-6 pb-5 pt-[25px] text-center text-[16px] leading-[25px] text-white"
                   style={{ backgroundColor: color }}
                 >
                   {items.map((it) => (
@@ -132,7 +132,7 @@ export default function Home() {
                 </ul>
                 <Link
                   href="/servicios/principales"
-                  className="mt-[17px] inline-flex h-[46px] w-[86px] items-center justify-center text-[13px] font-semibold text-white transition-opacity hover:opacity-85"
+                  className="mt-[20px] inline-flex h-[54px] w-[101px] items-center justify-center text-[15px] font-semibold text-white transition-opacity hover:opacity-85"
                   style={{ backgroundColor: color }}
                 >
                   Más<span className="sr-only"> sobre {title.toLowerCase()}</span>
@@ -145,22 +145,22 @@ export default function Home() {
 
       {/* Pillars: four icon cards + their texts */}
       <section className={greyBand}>
-        <Wrap className="flex flex-col gap-[26px] pb-[108px] pt-[72px] lg:flex-row">
-          <div className="grid shrink-0 grid-cols-2 gap-x-[26px] gap-y-[23px] sm:w-[462px]">
+        <Wrap className="flex flex-col gap-[31px] pb-[127px] pt-[85px] lg:flex-row">
+          <div className="grid shrink-0 grid-cols-2 gap-x-[31px] gap-y-[27px] sm:w-[545px]">
             {pillarCards.map(({ label, color, Icon, glyph }) => (
-              <div key={label} className="flex h-[267px] flex-col items-center bg-white pt-[34px]">
-                <span className="flex size-[143px] items-center justify-center" style={{ backgroundColor: color }}>
+              <div key={label} className="flex h-[315px] flex-col items-center bg-white pt-[40px]">
+                <span className="flex size-[169px] items-center justify-center" style={{ backgroundColor: color }}>
                   <Icon bg={color} className={glyph} />
                 </span>
-                <span className="mt-[22px] text-[12px] font-normal uppercase text-[#333]">{label}</span>
+                <span className="mt-[26px] text-[14px] font-normal uppercase text-[#333]">{label}</span>
               </div>
             ))}
           </div>
-          <div className="space-y-[20px] lg:pl-[2px]">
+          <div className="space-y-[24px] lg:pl-[2px]">
             {pillarTexts.map(({ title, text }) => (
               <div key={title}>
-                <h3 className="font-sans text-[22px] font-normal leading-[30px] text-[#333]">{title}</h3>
-                <p className="mt-[2px] text-[13px] font-normal leading-[21px] text-[#333]">{text}</p>
+                <h3 className="font-sans text-[26px] font-normal leading-[35px] text-[#333]">{title}</h3>
+                <p className="mt-[2px] text-[15px] font-normal leading-[25px] text-[#333]">{text}</p>
               </div>
             ))}
           </div>
@@ -168,40 +168,40 @@ export default function Home() {
       </section>
 
       {/* Plans */}
-      <section className="bg-white pt-[69px]">
+      <section className="bg-white pt-[81px]">
         <Wrap>
           <hr className="border-[#ebebeb]" />
-          <div className="pt-[140px] text-center">
-            <h2 className="font-sans text-[21px] font-medium uppercase leading-[30px] text-[#333]">
+          <div className="pt-[165px] text-center">
+            <h2 className="font-sans text-[25px] font-medium uppercase leading-[35px] text-[#333]">
               Tenemos un plan a tu medida
             </h2>
-            <p className="mt-[4px] text-[14px] font-normal leading-[21px] tracking-[0.3px] text-[#999]">
+            <p className="mt-[5px] text-[16px] font-normal leading-[25px] tracking-[0.3px] text-[#999]">
               Elige el Plan que más se adapte a tus necesidades o si lo prefieres, creamos uno a tu medida.
             </p>
           </div>
-          <div className="mt-[98px] grid gap-[26px] md:grid-cols-3">
+          <div className="mt-[116px] grid gap-[31px] md:grid-cols-3">
             {homePlans.map((p) => (
               <PlanCard key={p.name} plan={p} ctaLabel="Detalles" ctaHref="/planes" />
             ))}
           </div>
 
-          <div className="mt-[87px] grid items-start gap-[26px] pb-[73px] md:grid-cols-3">
-            <p className="text-[9px] font-normal leading-[20px] text-[#999]">
+          <div className="mt-[103px] grid items-start gap-[31px] pb-[86px] md:grid-cols-3">
+            <p className="text-[11px] font-normal leading-[24px] text-[#999]">
               *Tarifario sujeto a condiciones de contratación. Pida su presupuesto personalizado a través de nuestro
               formulario de contacto. Le enviaremos información de condiciones, promociones, suplementos y descuentos.
             </p>
-            <div className="flex flex-col gap-5 border border-[#e5e5e5] px-5 pb-[38px] pt-[18px] sm:flex-row sm:items-start md:col-span-2">
+            <div className="flex flex-col gap-5 border border-[#e5e5e5] px-5 pb-[45px] pt-[21px] sm:flex-row sm:items-start md:col-span-2">
               <div className="flex-1">
-                <h2 className="font-sans text-[13px] font-medium uppercase leading-[17px] text-[#333]">
+                <h2 className="font-sans text-[15px] font-medium uppercase leading-[20px] text-[#333]">
                   Presupuesto¿Tienes alguna duda? Contacta con nosotros para ofrecerte una solución personalizada
                 </h2>
-                <p className="mt-[5px] text-[8px] font-normal leading-[13px] text-[#333]">
+                <p className="mt-[6px] text-[9px] font-normal leading-[15px] text-[#333]">
                   Disponemos de un amplio horario de trabajo que nos permitirá una gran dedicación a su establecimiento.
                 </p>
               </div>
               <Link
                 href="/contacto"
-                className="inline-flex h-[44px] w-[160px] shrink-0 items-center justify-center text-[13px] font-semibold uppercase tracking-[1px] text-white transition-opacity hover:opacity-85 sm:mr-[7px] sm:mt-[1px]"
+                className="inline-flex h-[52px] w-[189px] shrink-0 items-center justify-center text-[15px] font-semibold uppercase tracking-[1px] text-white transition-opacity hover:opacity-85 sm:mr-[8px] sm:mt-[1px]"
                 style={{ backgroundColor: GREEN }}
               >
                 Presupuesto
@@ -213,27 +213,27 @@ export default function Home() {
 
       {/* Ventajas + Garantías */}
       <section className={greyBand}>
-        <Wrap className="grid gap-10 pb-[85px] pt-[97px] md:grid-cols-2 md:gap-[30px]">
+        <Wrap className="grid gap-10 pb-[100px] pt-[114px] md:grid-cols-2 md:gap-[35px]">
           <div className="md:pl-2">
-            <h2 className="font-sans text-[22px] font-medium uppercase leading-[30px] text-[#333]">
+            <h2 className="font-sans text-[26px] font-medium uppercase leading-[35px] text-[#333]">
               Ventajas de Tu Hotel al Día
             </h2>
-            <p className="mt-[6px] text-[13px] font-normal leading-[21px] text-[#333]">
+            <p className="mt-[7px] text-[15px] font-normal leading-[25px] text-[#333]">
               Te damos 10 razones para contratarnos.
             </p>
             <Link
               href="/nosotros/10-razones"
-              className="mt-[13px] inline-flex h-[46px] w-[126px] items-center justify-center text-[13px] font-semibold uppercase tracking-[1px] text-white transition-opacity hover:opacity-85"
+              className="mt-[15px] inline-flex h-[54px] w-[149px] items-center justify-center text-[15px] font-semibold uppercase tracking-[1px] text-white transition-opacity hover:opacity-85"
               style={{ backgroundColor: MAGENTA }}
             >
               Leer más
             </Link>
           </div>
-          <div className="md:-mt-[9px]">
-            <h2 className="font-sans text-[22px] font-medium uppercase leading-[30px] text-[#333]">
+          <div className="md:-mt-[11px]">
+            <h2 className="font-sans text-[26px] font-medium uppercase leading-[35px] text-[#333]">
               Garantías del servicio
             </h2>
-            <p className="mt-[4px] text-[14px] font-normal leading-[21px] text-[#333]">
+            <p className="mt-[5px] text-[16px] font-normal leading-[25px] text-[#333]">
               Garantizamos resultados y tiempos de actuación en cuanto a actualización de movimientos, cambios de precio
               y disponibilidades
             </p>
@@ -242,19 +242,19 @@ export default function Home() {
       </section>
 
       {/* Testimonials */}
-      <section className="bg-white pt-[46px]">
+      <section className="bg-white pt-[54px]">
         <Wrap>
-          <h2 className="text-center font-sans text-[18px] font-medium leading-[26px] text-[#333]">
+          <h2 className="text-center font-sans text-[21px] font-medium leading-[31px] text-[#333]">
             Testimonios de Clientes
           </h2>
-          <div className="mt-[30px] grid gap-x-[30px] gap-y-[56px] md:grid-cols-2">
+          <div className="mt-[35px] grid gap-x-[35px] gap-y-[66px] md:grid-cols-2">
             {testimonials.map((t) => (
               <figure key={t.author}>
-                <QuoteIcon className="h-[33px] w-[38px] text-[#ae054e]" />
-                <blockquote className="mt-[23px] text-[13px] font-normal leading-[21px] text-[#888]">
+                <QuoteIcon className="h-[39px] w-[45px] text-[#ae054e]" />
+                <blockquote className="mt-[27px] text-[15px] font-normal leading-[25px] text-[#888]">
                   {t.quote}
                 </blockquote>
-                <figcaption className="mt-[14px] text-[10px] font-semibold uppercase tracking-[0.5px] text-[#aaa]">
+                <figcaption className="mt-[17px] text-[12px] font-semibold uppercase tracking-[0.5px] text-[#aaa]">
                   {t.author}
                 </figcaption>
               </figure>

@@ -36,7 +36,7 @@ export function Header() {
         scrolled ? "shadow-[0_2px_12px_rgba(0,0,0,0.12)]" : "shadow-[0_1px_6px_rgba(0,0,0,0.06)]",
       )}
     >
-      <div className="mx-auto flex h-[85px] max-w-[1356px] items-center justify-between px-6 lg:px-[15px]">
+      <div className="mx-auto flex h-[100px] max-w-[1600px] items-center justify-between px-6 lg:px-[15px]">
         <Link href="/" aria-label="Tu Hotel al Día - Gestión Hotelera Online" onClick={() => setOpen(false)}>
           <Image
             src={ASSET("logo_negative-1.png")}
@@ -44,19 +44,19 @@ export function Header() {
             width={230}
             height={51}
             preload
-            sizes="200px"
-            className="h-auto w-[200px]"
+            sizes="230px"
+            className="h-auto w-[230px]"
           />
         </Link>
 
-        <nav aria-label="Principal" className="hidden lg:block xl:mr-[170px]">
+        <nav aria-label="Principal" className="hidden lg:block xl:mr-[228px]">
           <ul className="flex items-center">
             {mainNav.map((item) => (
               <li key={item.label} className="group relative">
                 <Link
                   href={item.href}
                   className={cn(
-                    "relative flex h-[85px] items-center gap-1 px-[13px] font-sans text-[11px] font-normal uppercase tracking-[2px] text-[#444] transition-colors hover:text-brand",
+                    "relative flex h-[100px] items-center gap-1 px-[15px] font-sans text-[13px] font-normal uppercase tracking-[2.4px] text-[#444] transition-colors hover:text-brand",
                     isActive(pathname, item.href, item.children) &&
                       "after:absolute after:inset-x-[8px] after:bottom-0 after:h-[3px] after:bg-brand",
                   )}
@@ -100,7 +100,7 @@ export function Header() {
       {/* Mobile off-canvas menu */}
       <div
         className={cn(
-          "fixed inset-0 top-[85px] z-40 bg-black/40 transition-opacity lg:hidden",
+          "fixed inset-0 top-[100px] z-40 bg-black/40 transition-opacity lg:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
         onClick={() => setOpen(false)}
@@ -108,7 +108,7 @@ export function Header() {
       <nav
         aria-label="Móvil"
         className={cn(
-          "fixed bottom-0 right-0 top-[85px] z-50 w-[280px] overflow-y-auto bg-footer px-6 py-6 transition-transform lg:hidden",
+          "fixed bottom-0 right-0 top-[100px] z-50 w-[280px] overflow-y-auto bg-footer px-6 py-6 transition-transform lg:hidden",
           open ? "translate-x-0" : "translate-x-full",
         )}
       >

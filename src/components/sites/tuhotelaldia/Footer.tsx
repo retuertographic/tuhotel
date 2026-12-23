@@ -4,8 +4,8 @@ import { BackToTop } from "./BackToTop";
 
 export function Footer() {
   return (
-    <footer className="border-t-2 border-brand bg-footer py-8 text-center text-[16px] font-light leading-[1.75] text-footer-text md:py-[21px] md:text-left md:text-[13px] md:leading-[21px]">
-      <div className="mx-auto flex max-w-[970px] flex-col gap-1 px-6 md:flex-row md:items-start md:justify-between md:gap-10 md:px-[15px]">
+    <footer className="border-t-2 border-brand bg-footer py-8 text-center text-[16px] font-light leading-[1.75] text-footer-text md:py-[25px] md:text-left md:text-[15px] md:leading-[25px]">
+      <div className="mx-auto flex max-w-[1140px] flex-col gap-1 px-6 md:flex-row md:items-start md:justify-between md:gap-10 md:px-[15px]">
         <div>
           <p>
             <a href="mailto:info@tuhotelaldia.com" className="hover:text-white">
