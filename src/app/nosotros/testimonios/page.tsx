@@ -19,8 +19,8 @@ export default function Page() {
               <Image
                 src={ASSET(t.logo)}
                 alt=""
-                width={300}
-                height={300}
+                width={248}
+                height={248}
                 sizes="90px"
                 className="size-[90px] shrink-0 object-contain"
               />

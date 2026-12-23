@@ -41,8 +41,8 @@ export function Header() {
           <Image
             src={ASSET("logo_negative-1.png")}
             alt="Tu Hotel al Día - Gestión Hotelera Online"
-            width={582}
-            height={139}
+            width={230}
+            height={51}
             preload
             sizes="200px"
             className="h-auto w-[200px]"
