@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Check } from "lucide-react";
-import { cn } from "@/lib/utils";
 import type { Plan } from "./content";
 import { ASSET } from "./nav";
 
+/** Pricing-table card as on tuhotelaldia.com: white header, grey image band, centred list, grey footer. */
 export function PlanCard({
   plan,
   ctaLabel,
@@ -18,51 +17,40 @@ export function PlanCard({
 }) {
   const Heading = headingLevel;
   return (
-    <article
-      className={cn(
-        "flex flex-col border bg-white text-center transition-shadow hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)]",
-        plan.highlight ? "border-brand shadow-[0_10px_30px_rgba(0,0,0,0.10)] lg:-my-4" : "border-[#e5e5e5]",
+    <article className="relative flex flex-col overflow-hidden border border-[#dddddd] bg-white text-center text-[#333]">
+      {plan.highlight && (
+        <Image
+          src={ASSET("popular.jpg")}
+          alt="Popular"
+          width={70}
+          height={70}
+          className="absolute right-0 top-0 size-[59px]"
+        />
       )}
-    >
-      <header className={cn("px-6 py-7", plan.highlight ? "bg-brand text-white" : "bg-[#f7f7f7]")}>
-        <Heading
-          className={cn(
-            "font-heading text-[30px] font-black tracking-[1px]",
-            plan.highlight ? "text-white" : "text-ink",
-          )}
-        >
-          {plan.name}
-        </Heading>
-        <p className={cn("mt-1 text-[13px] font-medium tracking-[0.5px]", plan.highlight ? "text-white/85" : "text-body")}>
-          {plan.tagline}
-        </p>
+      <header className="px-5 pb-[22px] pt-[22px]">
+        <Heading className="font-sans text-[21px] font-medium leading-[30px] text-[#333]">{plan.name}</Heading>
+        <p className="mt-[5px] text-[9px] font-normal uppercase leading-[14px] text-[#333]">{plan.tagline}</p>
       </header>
-      <Image
-        src={ASSET(plan.image)}
-        alt={`Plan ${plan.name} de Tu Hotel al Día`}
-        width={900}
-        height={560}
-        sizes="(min-width: 1170px) 370px, (min-width: 1024px) 33vw, 100vw"
-        className="aspect-[16/10] w-full object-cover"
-      />
-      <div className="flex flex-1 flex-col px-7 pb-8 pt-6">
-        {plan.includes && <p className="mb-3 text-[14px] font-medium text-brand">{plan.includes}</p>}
-        <ul className="flex-1 space-y-3 text-left text-[15px] leading-[1.5]">
-          {plan.features.map((f) => (
-            <li key={f} className="flex gap-3 border-b border-dashed border-[#e5e5e5] pb-3 last:border-0">
-              <Check className="mt-0.5 size-4 shrink-0 text-brand-green" strokeWidth={3} aria-hidden />
-              <span>{f}</span>
-            </li>
-          ))}
-        </ul>
+      <div className="bg-[#f6f6f6]">
+        <Image
+          src={ASSET(plan.image)}
+          alt={`Plan ${plan.name} de Tu Hotel al Día`}
+          width={401}
+          height={213}
+          sizes="(min-width: 1000px) 300px, 100vw"
+          className="mx-auto h-auto w-full max-w-[401px]"
+        />
+      </div>
+      <ul className="flex-1 space-y-5 px-5 pb-8 pt-[19px] text-[13px] font-normal leading-[21px]">
+        {plan.includes && <li>{plan.includes}</li>}
+        {plan.features.map((f) => (
+          <li key={f}>{f}</li>
+        ))}
+      </ul>
+      <div className="bg-[#f6f6f6] py-4">
         <Link
           href={ctaHref}
-          className={cn(
-            "mt-7 inline-block self-center border-2 px-8 py-3 font-heading text-[14px] font-bold uppercase tracking-[1px] transition-colors",
-            plan.highlight
-              ? "border-brand bg-brand text-white hover:bg-brand-dark"
-              : "border-brand text-brand hover:bg-brand hover:text-white",
-          )}
+          className="inline-flex h-[45px] min-w-[118px] items-center justify-center bg-black px-6 text-[13px] font-semibold tracking-[0.5px] text-white transition-colors hover:bg-[#333]"
         >
           {plan.price ?? ctaLabel}
         </Link>

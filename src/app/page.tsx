@@ -1,21 +1,29 @@
 import Link from "next/link";
-import { LineChart, Megaphone, Network, ShieldCheck } from "lucide-react";
-import { PillarTabs } from "@/components/sites/tuhotelaldia/PillarTabs";
+import { GearsIcon, LaptopIcon, MoneyIcon, SignalIcon } from "@/components/sites/tuhotelaldia/PillarIcons";
 import { PlanCard } from "@/components/sites/tuhotelaldia/PlanCard";
 import { ShareSection } from "@/components/sites/tuhotelaldia/ShareSection";
-import { TestimonialCarousel } from "@/components/sites/tuhotelaldia/TestimonialCarousel";
 import { homePlans, homeTestimonials } from "@/components/sites/tuhotelaldia/content";
-import { BrandButton, Container, SectionHeading } from "@/components/sites/tuhotelaldia/primitives";
+import { ASSET } from "@/components/sites/tuhotelaldia/nav";
+import { cn } from "@/lib/utils";
+
+const MAGENTA = "#ae054e";
+const DARK = "#292929";
+const GREEN = "#abc453";
+
+/** The source page uses a 970px Bootstrap container (940px of content). */
+function Wrap({ className, children }: { className?: string; children: React.ReactNode }) {
+  return <div className={cn("mx-auto w-full max-w-[970px] px-[15px]", className)}>{children}</div>;
+}
 
 const services = [
   {
     title: "REVENUE MANAGEMENT",
-    Icon: LineChart,
+    color: MAGENTA,
     items: ["Estudio personalizado", "Estrategias tarifarias", "Previsiones e informes Pick Up"],
   },
   {
     title: "DISTRIBUCIÓN DIGITAL",
-    Icon: Network,
+    color: DARK,
     items: [
       "Contratación de canales de distribución",
       "Integración y Gestión de herramientas:",
@@ -24,145 +32,235 @@ const services = [
   },
   {
     title: "MARKETING DIGITAL",
-    Icon: Megaphone,
+    color: GREEN,
     items: ["Creación y seguimiento de Campañas de Marketing", "Acciones de Fidelización"],
   },
 ];
 
+const pillarCards = [
+  { label: "ESTUDIO", color: MAGENTA, Icon: LaptopIcon, glyph: "w-[92px]" },
+  { label: "RESULTADOS", color: DARK, Icon: SignalIcon, glyph: "w-[86px]" },
+  { label: "GESTIÓN", color: DARK, Icon: GearsIcon, glyph: "w-[94px]" },
+  { label: "SIN COMISIONES", color: MAGENTA, Icon: MoneyIcon, glyph: "w-[92px]" },
+];
+
+// Texts exactly as published on tuhotelaldia.com.
+const pillarTexts = [
+  {
+    title: "Estudio",
+    text: "Estudiamos su producto y asesorándole en técnicas de mejora en cuanto a presencia online, política de tarifas y estrategias de rentabilidad",
+  },
+  {
+    title: "Gestión",
+    text: "Mediamos entre su establecimiento y portales de reservas online gestionando directamente contenidos, precios, disponibilidades, campañas y promociones con garantías de tiempo de reacción.",
+  },
+  {
+    title: "Sin Comisiones",
+    text: "Realizamos seguimiento de sus ventas elaborando informes de producción, comparativas de competencia y evolución de rentabilidad actuando con el fin de optimizar sus ventas.",
+  },
+  {
+    title: "Resultados",
+    text: "No trabajamos con comisiones. Nuestra garantía de permanencia trabajando para su empresa será la conversión positiva de su establecimiento en cuanto a resultados. Su éxito será también el nuestro.",
+  },
+];
+
+const testimonials = [homeTestimonials[0], homeTestimonials[2], homeTestimonials[1]];
+
+/** Subtle paper texture used on the grey bands of the source site. */
+const greyBand =
+  "bg-[#e0e0e0] bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22 stitchTiles=%22stitch%22/><feColorMatrix values=%220 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0%22/></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/></svg>')]";
+
+function QuoteIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 38 33" className={className} aria-hidden fill="currentColor">
+      <path d="M0 33V19C0 8.5 4.6 2.2 13.6 0l2 4.4C10.8 6 8.5 9.3 8.4 14.5H16V33H0Zm22 0V19c0-10.5 4.6-16.8 13.6-19l2 4.4c-4.8 1.6-7.1 4.9-7.2 10.1H38V33H22Z" />
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
     <>
-      {/* Intro */}
-      <section className="bg-white py-20 md:py-24">
-        <Container className="max-w-[980px] text-center">
-          <h1 className="sr-only">Tu Hotel al Día - Gestión Hotelera Online</h1>
-          <p className="text-[19px] leading-[1.8] md:text-[21px]">
-            La distribución digital hotelera ha venido para quedarse, transformando los sistemas de venta estáticos,
-            por una comercialización dinámica y evolutiva.
-          </p>
-          <p className="mt-5 text-[17px] leading-[1.8]">
-            El Revenue Management es clave para hoteles y alojamientos turísticos a la hora de realizar una gestión
-            óptima. Ganando presencia online, impulsando la venta directa, eligiendo los canales de distribución
-            apropiados y marcando estrategias tarifarias.
-          </p>
-          <p className="mt-5 text-[17px] leading-[1.8]">
-            Tu Hotel al día, nace impulsado por esta necesidad, colaborando con establecimientos hoteleros y
-            alojamientos turísticos en optimizar sus resultados.
-          </p>
-          <p className="mt-5 text-[17px] font-normal leading-[1.8] text-ink">
-            Ofrecemos un trato personalizado. Adaptamos nuestros servicios a cada necesidad con el objetivo de mantener{" "}
-            <strong className="font-medium text-brand">TU HOTEL AL DÍA</strong>.
-          </p>
-        </Container>
-      </section>
+      <h1 className="sr-only">Tu Hotel al Día - Gestión Hotelera Online</h1>
 
-      {/* Services */}
-      <section className="bg-[#f7f7f7] py-20 md:py-24">
-        <Container>
-          <div className="grid gap-8 md:grid-cols-3">
-            {services.map(({ title, Icon, items }) => (
-              <article
-                key={title}
-                className="group flex flex-col items-center bg-white px-8 pb-9 pt-11 text-center shadow-[0_2px_10px_rgba(0,0,0,0.05)] transition-shadow hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)]"
-              >
-                <span className="flex size-[86px] items-center justify-center rounded-full border-2 border-brand text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-                  <Icon className="size-9" strokeWidth={1.5} aria-hidden />
-                </span>
-                <h2 className="mt-6 font-heading text-[20px] font-bold tracking-[0.5px] text-ink">{title}</h2>
-                <ul className="mt-4 flex-1 space-y-1.5 text-[15px] leading-[1.6]">
+      {/* Hero: intro + three service boxes over the door-hanger photo */}
+      <section
+        className="relative bg-cover bg-top lg:min-h-[725px]"
+        style={{ backgroundImage: `url(${ASSET("fondo-inicio.jpg")})` }}
+      >
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.86)_45%,rgba(255,255,255,0.45)_100%)]"
+        />
+        <Wrap className="relative pb-[110px] pt-[45px] text-[14px] font-normal leading-[21px] text-[#333]">
+          <div className="space-y-[13px]">
+            <p>
+              La distribución digital hotelera ha venido para quedarse, transformando los sistemas de venta estáticos,
+              por una comercialización dinámica y evolutiva.
+            </p>
+            <p>
+              El Revenue Management es clave para hoteles y alojamientos turísticos a la hora de realizar una gestión
+              óptima. Ganando presencia online, impulsando la venta directa, eligiendo los canales de distribución
+              apropiados y marcando estrategias tarifarias.
+            </p>
+            <p>
+              Tu Hotel al día, nace impulsado por esta necesidad, colaborando con establecimientos hoteleros y
+              alojamientos turísticos en optimizar sus resultados.
+            </p>
+            <p>
+              Ofrecemos un trato personalizado. Adaptamos nuestros servicios a cada necesidad con el objetivo de mantener
+              TU HOTEL AL DÍA.
+            </p>
+          </div>
+
+          <div className="mt-[47px] grid items-start gap-[26px] md:grid-cols-3">
+            {services.map(({ title, color, items }) => (
+              <div key={title} className="flex flex-col items-center">
+                <h2
+                  className="flex h-[62px] w-full items-center justify-center px-3 text-center font-sans text-[16px] font-medium uppercase text-white"
+                  style={{ backgroundColor: color }}
+                >
+                  {title}
+                </h2>
+                <ul
+                  className="mt-2 w-full space-y-[13px] px-6 pb-5 pt-[21px] text-center text-[13px] leading-[21px] text-white"
+                  style={{ backgroundColor: color }}
+                >
                   {items.map((it) => (
                     <li key={it}>{it}</li>
                   ))}
                 </ul>
                 <Link
                   href="/servicios/principales"
-                  className="mt-6 font-heading text-[14px] font-bold uppercase tracking-[1px] text-brand hover:text-brand-dark"
+                  className="mt-[17px] inline-flex h-[46px] w-[86px] items-center justify-center text-[13px] font-semibold text-white transition-opacity hover:opacity-85"
+                  style={{ backgroundColor: color }}
                 >
                   Más<span className="sr-only"> sobre {title.toLowerCase()}</span>
                 </Link>
-              </article>
+              </div>
             ))}
           </div>
-        </Container>
+        </Wrap>
       </section>
 
-      {/* Pillars (tabs) */}
-      <section className="bg-white py-20 md:py-24">
-        <Container className="max-w-[1000px]">
-          <PillarTabs />
-        </Container>
+      {/* Pillars: four icon cards + their texts */}
+      <section className={greyBand}>
+        <Wrap className="flex flex-col gap-[26px] pb-[108px] pt-[72px] lg:flex-row">
+          <div className="grid shrink-0 grid-cols-2 gap-x-[26px] gap-y-[23px] sm:w-[462px]">
+            {pillarCards.map(({ label, color, Icon, glyph }) => (
+              <div key={label} className="flex h-[267px] flex-col items-center bg-white pt-[34px]">
+                <span className="flex size-[143px] items-center justify-center" style={{ backgroundColor: color }}>
+                  <Icon bg={color} className={glyph} />
+                </span>
+                <span className="mt-[22px] text-[12px] font-normal uppercase text-[#333]">{label}</span>
+              </div>
+            ))}
+          </div>
+          <div className="space-y-[20px] lg:pl-[2px]">
+            {pillarTexts.map(({ title, text }) => (
+              <div key={title}>
+                <h3 className="font-sans text-[22px] font-normal leading-[30px] text-[#333]">{title}</h3>
+                <p className="mt-[2px] text-[13px] font-normal leading-[21px] text-[#333]">{text}</p>
+              </div>
+            ))}
+          </div>
+        </Wrap>
       </section>
 
       {/* Plans */}
-      <section className="bg-[#f7f7f7] py-20 md:py-24">
-        <Container>
-          <SectionHeading
-            title="TENEMOS UN PLAN A TU MEDIDA"
-            subtitle="Elige el Plan que más se adapte a tus necesidades o si lo prefieres, creamos uno a tu medida."
-          />
-          <div className="grid items-stretch gap-8 lg:grid-cols-3">
+      <section className="bg-white pt-[69px]">
+        <Wrap>
+          <hr className="border-[#ebebeb]" />
+          <div className="pt-[140px] text-center">
+            <h2 className="font-sans text-[21px] font-medium uppercase leading-[30px] text-[#333]">
+              Tenemos un plan a tu medida
+            </h2>
+            <p className="mt-[4px] text-[14px] font-normal leading-[21px] tracking-[0.3px] text-[#999]">
+              Elige el Plan que más se adapte a tus necesidades o si lo prefieres, creamos uno a tu medida.
+            </p>
+          </div>
+          <div className="mt-[98px] grid gap-[26px] md:grid-cols-3">
             {homePlans.map((p) => (
               <PlanCard key={p.name} plan={p} ctaLabel="Detalles" ctaHref="/planes" />
             ))}
           </div>
-          <div className="mx-auto mt-14 max-w-[760px] text-center text-[15px] leading-[1.7]">
-            <p>*Tarifario sujeto a condiciones de contratación.</p>
-            <p>
-              Pida su presupuesto personalizado a través de nuestro formulario de contacto. Le enviaremos información de
-              condiciones, promociones, suplementos y descuentos.
-            </p>
-            <BrandButton href="/contacto" className="mt-7">
-              PRESUPUESTO
-            </BrandButton>
-          </div>
-        </Container>
-      </section>
 
-      {/* CTA */}
-      <section className="bg-brand py-16 text-white md:py-20">
-        <Container className="flex flex-col items-center gap-8 text-center lg:flex-row lg:text-left">
-          <div className="flex-1">
-            <h2 className="font-heading text-[24px] font-bold uppercase leading-[1.35] text-white md:text-[28px]">
-              ¿Tienes alguna duda? Contacta con nosotros para ofrecerte una solución personalizada
-            </h2>
-            <p className="mt-3 text-[16px] text-white/85">
-              Disponemos de un amplio horario de trabajo que nos permitirá una gran dedicación a su establecimiento.
+          <div className="mt-[87px] grid items-start gap-[26px] pb-[73px] md:grid-cols-3">
+            <p className="text-[9px] font-normal leading-[20px] text-[#999]">
+              *Tarifario sujeto a condiciones de contratación. Pida su presupuesto personalizado a través de nuestro
+              formulario de contacto. Le enviaremos información de condiciones, promociones, suplementos y descuentos.
             </p>
+            <div className="flex flex-col gap-5 border border-[#e5e5e5] px-5 pb-[38px] pt-[18px] sm:flex-row sm:items-start md:col-span-2">
+              <div className="flex-1">
+                <h2 className="font-sans text-[13px] font-medium uppercase leading-[17px] text-[#333]">
+                  Presupuesto¿Tienes alguna duda? Contacta con nosotros para ofrecerte una solución personalizada
+                </h2>
+                <p className="mt-[5px] text-[8px] font-normal leading-[13px] text-[#333]">
+                  Disponemos de un amplio horario de trabajo que nos permitirá una gran dedicación a su establecimiento.
+                </p>
+              </div>
+              <Link
+                href="/contacto"
+                className="inline-flex h-[44px] w-[160px] shrink-0 items-center justify-center text-[13px] font-semibold uppercase tracking-[1px] text-white transition-opacity hover:opacity-85 sm:mr-[7px] sm:mt-[1px]"
+                style={{ backgroundColor: GREEN }}
+              >
+                Presupuesto
+              </Link>
+            </div>
           </div>
-          <BrandButton href="/contacto" variant="light">
-            PRESUPUESTO
-          </BrandButton>
-        </Container>
+        </Wrap>
       </section>
 
       {/* Ventajas + Garantías */}
-      <section className="bg-white py-20 md:py-24">
-        <Container className="grid gap-8 md:grid-cols-2">
-          <div className="flex flex-col items-center border border-[#e5e5e5] px-8 py-12 text-center">
-            <span className="font-heading text-[64px] font-black leading-none text-brand">10</span>
-            <h2 className="mt-4 font-heading text-[24px] font-bold uppercase text-ink">Ventajas de Tu Hotel al Día</h2>
-            <p className="mt-3 text-[16px]">Te damos 10 razones para contratarnos.</p>
-            <BrandButton href="/nosotros/10-razones" variant="outline" className="mt-7">
-              LEER MÁS
-            </BrandButton>
+      <section className={greyBand}>
+        <Wrap className="grid gap-10 pb-[85px] pt-[97px] md:grid-cols-2 md:gap-[30px]">
+          <div className="md:pl-2">
+            <h2 className="font-sans text-[22px] font-medium uppercase leading-[30px] text-[#333]">
+              Ventajas de Tu Hotel al Día
+            </h2>
+            <p className="mt-[6px] text-[13px] font-normal leading-[21px] text-[#333]">
+              Te damos 10 razones para contratarnos.
+            </p>
+            <Link
+              href="/nosotros/10-razones"
+              className="mt-[13px] inline-flex h-[46px] w-[126px] items-center justify-center text-[13px] font-semibold uppercase tracking-[1px] text-white transition-opacity hover:opacity-85"
+              style={{ backgroundColor: MAGENTA }}
+            >
+              Leer más
+            </Link>
           </div>
-          <div className="flex flex-col items-center border border-[#e5e5e5] px-8 py-12 text-center">
-            <ShieldCheck className="size-16 text-brand" strokeWidth={1.25} aria-hidden />
-            <h2 className="mt-4 font-heading text-[24px] font-bold uppercase text-ink">Garantías del servicio</h2>
-            <p className="mt-3 max-w-[420px] text-[16px] leading-[1.7]">
+          <div className="md:-mt-[9px]">
+            <h2 className="font-sans text-[22px] font-medium uppercase leading-[30px] text-[#333]">
+              Garantías del servicio
+            </h2>
+            <p className="mt-[4px] text-[14px] font-normal leading-[21px] text-[#333]">
               Garantizamos resultados y tiempos de actuación en cuanto a actualización de movimientos, cambios de precio
               y disponibilidades
             </p>
           </div>
-        </Container>
+        </Wrap>
       </section>
 
       {/* Testimonials */}
-      <section className="bg-[#f7f7f7] py-20 md:py-24">
-        <Container>
-          <SectionHeading title="Testimonios de Clientes" />
-          <TestimonialCarousel items={homeTestimonials} />
-        </Container>
+      <section className="bg-white pt-[46px]">
+        <Wrap>
+          <h2 className="text-center font-sans text-[18px] font-medium leading-[26px] text-[#333]">
+            Testimonios de Clientes
+          </h2>
+          <div className="mt-[30px] grid gap-x-[30px] gap-y-[56px] md:grid-cols-2">
+            {testimonials.map((t) => (
+              <figure key={t.author}>
+                <QuoteIcon className="h-[33px] w-[38px] text-[#ae054e]" />
+                <blockquote className="mt-[23px] text-[13px] font-normal leading-[21px] text-[#888]">
+                  {t.quote}
+                </blockquote>
+                <figcaption className="mt-[14px] text-[10px] font-semibold uppercase tracking-[0.5px] text-[#aaa]">
+                  {t.author}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </Wrap>
       </section>
 
       <ShareSection path="/" title="Inicio" />

@@ -67,3 +67,12 @@ SITE_URL is `https://tuhotelaldia.com`; change it in `seo.ts` if the site is pub
 `ContactForm.tsx` validates the form and opens `https://wa.me/34630046240` with the enquiry pre-written
 (name, email, optional phone, subject, message). The visitor taps send in WhatsApp; the static site
 cannot send messages by itself. Change the number in `CONTACT_WHATSAPP`.
+
+## Home page rebuilt from the owner's full-page capture
+
+The owner sent a full desktop capture of the home page (`docs/design-references/tuhotelaldia/home-original-desktop.webp`)
+plus its images: door-hanger hero (`fondo-inicio.jpg`), the "Popular" ribbon (`popular.jpg`) and the three plan
+blocks (`server1.jpg` BASE green, `server2.jpg` PREMIUM purple, `server3.jpg` PLUS blue). The home page now copies the
+capture 1:1: 970px container, Poppins headings, hero boxes, the 2×2 pillar cards with all four texts (exactly as
+published, including the source's swapped "Sin Comisiones"/"Resultados" descriptions), plans ordered
+BASE · PREMIUM · PLUS with the source's taglines, quote box, grey Ventajas/Garantías band and a 2-column testimonial grid.

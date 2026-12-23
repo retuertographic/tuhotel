@@ -36,7 +36,7 @@ export function Header() {
         scrolled ? "shadow-[0_2px_12px_rgba(0,0,0,0.12)]" : "shadow-[0_1px_6px_rgba(0,0,0,0.06)]",
       )}
     >
-      <div className="mx-auto flex h-[90px] max-w-[1170px] items-center justify-between px-6 lg:px-[15px]">
+      <div className="mx-auto flex h-[85px] max-w-[1356px] items-center justify-between px-6 lg:px-[15px]">
         <Link href="/" aria-label="Tu Hotel al Día - Gestión Hotelera Online" onClick={() => setOpen(false)}>
           <Image
             src={ASSET("logo_negative-1.png")}
@@ -44,24 +44,25 @@ export function Header() {
             width={582}
             height={139}
             preload
-            sizes="250px"
-            className="h-auto w-[220px] sm:w-[250px]"
+            sizes="200px"
+            className="h-auto w-[200px]"
           />
         </Link>
 
-        <nav aria-label="Principal" className="hidden lg:block">
+        <nav aria-label="Principal" className="hidden lg:block xl:mr-[170px]">
           <ul className="flex items-center">
             {mainNav.map((item) => (
               <li key={item.label} className="group relative">
                 <Link
                   href={item.href}
                   className={cn(
-                    "flex h-[90px] items-center gap-1 px-4 font-heading text-[14px] font-bold uppercase tracking-[0.5px] text-ink transition-colors hover:text-brand",
-                    isActive(pathname, item.href, item.children) && "text-brand",
+                    "relative flex h-[85px] items-center gap-1 px-[13px] font-sans text-[11px] font-normal uppercase tracking-[2px] text-[#444] transition-colors hover:text-brand",
+                    isActive(pathname, item.href, item.children) &&
+                      "after:absolute after:inset-x-[8px] after:bottom-0 after:h-[3px] after:bg-brand",
                   )}
                 >
                   {item.label}
-                  {item.children && <ChevronDown className="size-3.5" aria-hidden />}
+                  {item.children && <ChevronDown className="size-3" aria-hidden />}
                 </Link>
                 {item.children && (
                   <ul className="invisible absolute left-0 top-full min-w-[220px] translate-y-2 border-t-2 border-brand bg-white py-2 opacity-0 shadow-[0_6px_20px_rgba(0,0,0,0.12)] transition-all group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
@@ -99,7 +100,7 @@ export function Header() {
       {/* Mobile off-canvas menu */}
       <div
         className={cn(
-          "fixed inset-0 top-[90px] z-40 bg-black/40 transition-opacity lg:hidden",
+          "fixed inset-0 top-[85px] z-40 bg-black/40 transition-opacity lg:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
         onClick={() => setOpen(false)}
@@ -107,7 +108,7 @@ export function Header() {
       <nav
         aria-label="Móvil"
         className={cn(
-          "fixed bottom-0 right-0 top-[90px] z-50 w-[280px] overflow-y-auto bg-footer px-6 py-6 transition-transform lg:hidden",
+          "fixed bottom-0 right-0 top-[85px] z-50 w-[280px] overflow-y-auto bg-footer px-6 py-6 transition-transform lg:hidden",
           open ? "translate-x-0" : "translate-x-full",
         )}
       >

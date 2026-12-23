@@ -48,8 +48,12 @@ const premiumPlan: Plan = {
   ],
 };
 
-/** Home and /planes share the same order and taglines (the source site mixed them up on the home page). */
-export const homePlans: Plan[] = [basePlan, plusPlan, premiumPlan];
+/** Home page exactly as on the source site: BASE, PREMIUM, PLUS, with PREMIUM marked "Popular". */
+export const homePlans: Plan[] = [
+  basePlan,
+  { ...premiumPlan, tagline: "SOLUCIÓN IDEAL PARA LA MAYORÍA", highlight: true },
+  { ...plusPlan, tagline: "GESTIÓN INTEGRAL DE TU ESTABLECIMIENTO", highlight: false },
+];
 
 export const planesPagePlans: Plan[] = [
   { ...basePlan, price: "*desde 250€/mes" },

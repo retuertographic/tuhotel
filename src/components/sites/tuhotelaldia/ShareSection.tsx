@@ -15,11 +15,11 @@ export function ShareSection({ path, title }: Props) {
   ];
 
   return (
-    <section className="px-6 pb-24 pt-20 text-center md:pb-28 md:pt-24">
-      <h2 className="mx-auto max-w-[700px] font-heading text-[40px] font-bold uppercase leading-[1.2] text-ink md:text-[48px]">
+    <section className="px-6 pb-[70px] pt-[150px] text-center">
+      <h2 className="mx-auto max-w-[700px] font-heading text-[26px] font-bold uppercase leading-[1.2] text-[#333]">
         Comparte esta página
       </h2>
-      <ul className="mt-14 flex items-center justify-center gap-[52px]">
+      <ul className="mt-[50px] flex items-center justify-center gap-[33px]">
         {links.map(({ label, href, Icon }) => (
           <li key={label}>
             <a
@@ -27,9 +27,9 @@ export function ShareSection({ path, title }: Props) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Compartir en ${label}`}
-              className="text-ink transition-colors hover:text-brand"
+              className="text-[#333] transition-colors hover:text-brand"
             >
-              <Icon className="size-[26px]" />
+              <Icon className="size-[13px]" />
             </a>
           </li>
         ))}
