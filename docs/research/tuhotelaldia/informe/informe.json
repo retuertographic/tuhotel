@@ -1,0 +1,168 @@
+{
+  "cliente": {
+    "nombre": "Tu Hotel al Día",
+    "dominio": "tuhotelaldia.com",
+    "logo": "assets/cliente-logo.png"
+  },
+  "fecha": "Diciembre 2026",
+  "titulo": [
+    "De la web actual",
+    "a la nueva Tu Hotel al Día"
+  ],
+  "lead": "Tres estados en un mismo informe: cómo está hoy tuhotelaldia.com, cómo queda la misma web hecha de nuevo y optimizada, y cómo las consultas pasan a llegar por WhatsApp.",
+  "estados_portada": [
+    "tuhotelaldia.com",
+    "velocidad, SEO y móvil",
+    "consultas por WhatsApp"
+  ],
+  "portada": {
+    "escritorio": "assets/nueva-inicio-desk.jpg",
+    "url": "Tu Hotel al Día · /",
+    "movil": "assets/nueva-inicio-mob.jpg"
+  },
+  "resumen": {
+    "titulo": "Tres estados de una misma web",
+    "intro": "La nueva versión <b>conserva la imagen, los textos y la estructura</b> de tuhotelaldia.com página a página. Por dentro está hecha de nuevo: carga más ligera, se adapta mejor al móvil y convierte el formulario en una <b>vía directa a WhatsApp</b>.",
+    "actual": [
+      "14 páginas creadas con un constructor visual de Joomla.",
+      "Imágenes sin descripción: todas dicen «Image».",
+      "Formulario de contacto que envía la consulta por correo."
+    ],
+    "optimizada": [
+      "Las mismas 14 páginas, con sus textos e imágenes.",
+      "Contenido principal en móvil en 0,7–1,2 s.",
+      "Nada salta al cargar en ninguna página medida.",
+      "Título, descripción, vista para redes y ficha de empresa para Google en cada página."
+    ],
+    "novedades": [
+      "Formularios de Contacto y Saber más conectados a WhatsApp.",
+      "La consulta llega ya redactada: nombre, email, asunto y mensaje.",
+      "Si WhatsApp no se abre, se ofrece el teléfono al momento."
+    ],
+    "kpis": [
+      {
+        "valor": "≤ 1,2 s",
+        "texto": "para ver el contenido principal en móvil con red 4G"
+      },
+      {
+        "valor": "0",
+        "texto": "saltos de diseño al cargar en las páginas medidas"
+      },
+      {
+        "valor": "2",
+        "texto": "formularios que llegan a WhatsApp ya redactados",
+        "novedad": true
+      },
+      {
+        "valor": "10 / 11",
+        "texto": "páginas revisadas sin incidencias de accesibilidad",
+        "novedad": false
+      }
+    ],
+    "nota_medicion": "Mediciones de laboratorio con Chromium sobre la web nueva publicada: escritorio 1440×900 y móvil 390×844 con red 4G (150 ms, 10 Mbit/s) y CPU ×4 más lenta; mediana de tres pases, diciembre de 2026. Accesibilidad revisada con axe-core en 11 páginas."
+  },
+  "comparativas": [
+    {
+      "titulo": "Técnica: velocidad, buscadores y accesibilidad",
+      "filas": [
+        [
+          "Velocidad en móvil (LCP: tiempo hasta ver el contenido principal)",
+          "Web hecha con un constructor visual que carga sus propias plantillas y scripts",
+          "0,7–1,2 s en las páginas medidas; en escritorio 0,2–0,4 s",
+          "—"
+        ],
+        [
+          "Peso y estabilidad",
+          "Constructor visual con estilos y scripts de todos sus bloques",
+          "0,31–0,38 MB por página y 0 saltos al cargar (CLS)",
+          "—"
+        ],
+        [
+          "Imágenes",
+          "Todas con el texto alternativo genérico «Image»",
+          "Cada imagen describe lo que muestra; tamaños a medida de cada pantalla",
+          "—"
+        ],
+        [
+          "Buscadores",
+          "Página «Sitemap» pensada para visitantes",
+          "Título, descripción, dirección canónica y vista para redes propios en cada página; sitemap.xml y ficha de empresa para Google",
+          "—"
+        ],
+        [
+          "Accesibilidad (axe-core)",
+          "Imágenes sin descripción para lectores de pantalla",
+          "0 incidencias en 10 de las 11 páginas revisadas; menú y preguntas frecuentes usables con teclado",
+          "—"
+        ]
+      ]
+    },
+    {
+      "titulo": "Negocio: contacto y confianza",
+      "filas": [
+        [
+          "Formulario de contacto",
+          "Envía la consulta por correo y hay que revisar el buzón",
+          "Mismos campos y pregunta antispam, con avisos claros si falta un dato",
+          "La consulta se abre en WhatsApp (+34 630 04 62 40) ya redactada"
+        ],
+        [
+          "Si algo falla al enviar",
+          "—",
+          "—",
+          "Aviso con el teléfono 0034 922 714 386 para llamar en el momento"
+        ],
+        [
+          "Testimonios",
+          "10 opiniones con el logotipo de cada cliente",
+          "Las mismas opiniones y logotipos, legibles en móvil",
+          "—"
+        ],
+        [
+          "Móvil",
+          "Versión adaptable del constructor",
+          "Sin desbordes laterales; menú lateral desplegable",
+          "—"
+        ]
+      ],
+      "nota": "«—» indica que en ese estado no hay cambio respecto al anterior."
+    }
+  ],
+  "novedades": [
+    {
+      "titulo": "Consultas que llegan por WhatsApp",
+      "intro": "Los formularios de Contacto y de Saber más ya no se quedan en un buzón: al enviarlos se abre WhatsApp con la consulta escrita, lista para mandar a Tu Hotel al Día.",
+      "capturas": [
+        {
+          "img": "assets/nueva-formulario-whatsapp.jpg",
+          "url": "/contacto",
+          "texto": "<b>Formulario con WhatsApp.</b> Mismos campos y la misma pregunta antispam; el botón abre WhatsApp."
+        },
+        {
+          "img": "assets/nueva-formulario-mob.jpg",
+          "url": "/contacto",
+          "texto": "<b>También en móvil.</b> En el teléfono se abre directamente la app de WhatsApp."
+        }
+      ],
+      "destacado": {
+        "titulo": "Cómo llega una consulta.",
+        "texto": "El hotel interesado solo tiene que pulsar enviar. Tu Hotel al Día recibe:",
+        "mensaje": "Nueva consulta desde tuhotelaldia.com · Nombre: Laura Martín · Email: laura@hotelejemplo.com · Teléfono: 600 000 000 · Asunto: Revenue Management · Hola, me gustaría información sobre el plan PLUS para un hotel de 40 habitaciones."
+      },
+      "columnas": [
+        {
+          "titulo": "Respuesta rápida",
+          "texto": "La consulta llega al móvil del equipo, no a un buzón que hay que revisar."
+        },
+        {
+          "titulo": "Sin datos perdidos",
+          "texto": "Nombre, email, teléfono y asunto llegan ordenados en el mensaje."
+        },
+        {
+          "titulo": "Mismo formulario",
+          "texto": "Quien ya conoce la web encuentra los mismos campos de siempre."
+        }
+      ]
+    }
+  ]
+}

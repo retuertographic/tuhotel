@@ -1,0 +1,192 @@
+{
+ "/ · desktop": {
+  "kb": 385,
+  "requests": 51,
+  "ttfb": 170,
+  "lcp": 348,
+  "cls": 0,
+  "types": {
+   "Document": 18,
+   "Stylesheet": 10,
+   "Font": 54,
+   "Image": 80,
+   "Script": 162,
+   "Fetch": 62
+  },
+  "hosts": [
+   "tuhotel.retuertographicdesign.com"
+  ],
+  "cookies": []
+ },
+ "/servicios/principales/ · desktop": {
+  "kb": 349,
+  "requests": 48,
+  "ttfb": 169,
+  "lcp": 324,
+  "cls": 0,
+  "types": {
+   "Document": 9,
+   "Stylesheet": 10,
+   "Font": 54,
+   "Image": 53,
+   "Script": 162,
+   "Fetch": 62
+  },
+  "hosts": [
+   "tuhotel.retuertographicdesign.com"
+  ],
+  "cookies": []
+ },
+ "/planes/ · desktop": {
+  "kb": 322,
+  "requests": 53,
+  "ttfb": 206,
+  "lcp": 368,
+  "cls": 0,
+  "types": {
+   "Document": 11,
+   "Stylesheet": 10,
+   "Font": 54,
+   "Script": 162,
+   "Image": 19,
+   "Fetch": 68
+  },
+  "hosts": [
+   "tuhotel.retuertographicdesign.com"
+  ],
+  "cookies": []
+ },
+ "/nosotros/testimonios/ · desktop": {
+  "kb": 355,
+  "requests": 56,
+  "ttfb": 146,
+  "lcp": 248,
+  "cls": 0,
+  "types": {
+   "Document": 10,
+   "Stylesheet": 10,
+   "Font": 54,
+   "Image": 57,
+   "Script": 162,
+   "Fetch": 62
+  },
+  "hosts": [
+   "tuhotel.retuertographicdesign.com"
+  ],
+  "cookies": []
+ },
+ "/contacto/ · desktop": {
+  "kb": 321,
+  "requests": 55,
+  "ttfb": 152,
+  "lcp": 252,
+  "cls": 0,
+  "types": {
+   "Document": 10,
+   "Stylesheet": 10,
+   "Font": 54,
+   "Image": 5,
+   "Script": 162,
+   "Fetch": 82
+  },
+  "hosts": [
+   "tuhotel.retuertographicdesign.com"
+  ],
+  "cookies": []
+ },
+ "/ · mobile": {
+  "kb": 371,
+  "requests": 47,
+  "ttfb": 347,
+  "lcp": 1152,
+  "cls": 0,
+  "types": {
+   "Document": 18,
+   "Stylesheet": 10,
+   "Font": 54,
+   "Image": 66,
+   "Script": 162,
+   "Fetch": 62
+  },
+  "hosts": [
+   "tuhotel.retuertographicdesign.com"
+  ],
+  "cookies": []
+ },
+ "/servicios/principales/ · mobile": {
+  "kb": 349,
+  "requests": 48,
+  "ttfb": 359,
+  "lcp": 1024,
+  "cls": 0,
+  "types": {
+   "Document": 9,
+   "Stylesheet": 10,
+   "Font": 54,
+   "Image": 53,
+   "Script": 162,
+   "Fetch": 62
+  },
+  "hosts": [
+   "tuhotel.retuertographicdesign.com"
+  ],
+  "cookies": []
+ },
+ "/planes/ · mobile": {
+  "kb": 317,
+  "requests": 50,
+  "ttfb": 344,
+  "lcp": 1000,
+  "cls": 0,
+  "types": {
+   "Document": 11,
+   "Stylesheet": 10,
+   "Font": 54,
+   "Image": 19,
+   "Script": 162,
+   "Fetch": 62
+  },
+  "hosts": [
+   "tuhotel.retuertographicdesign.com"
+  ],
+  "cookies": []
+ },
+ "/nosotros/testimonios/ · mobile": {
+  "kb": 322,
+  "requests": 50,
+  "ttfb": 342,
+  "lcp": 724,
+  "cls": 0,
+  "types": {
+   "Document": 10,
+   "Stylesheet": 10,
+   "Font": 54,
+   "Image": 25,
+   "Script": 162,
+   "Fetch": 62
+  },
+  "hosts": [
+   "tuhotel.retuertographicdesign.com"
+  ],
+  "cookies": []
+ },
+ "/contacto/ · mobile": {
+  "kb": 315,
+  "requests": 52,
+  "ttfb": 363,
+  "lcp": 788,
+  "cls": 0,
+  "types": {
+   "Document": 10,
+   "Stylesheet": 10,
+   "Font": 54,
+   "Image": 5,
+   "Script": 162,
+   "Fetch": 76
+  },
+  "hosts": [
+   "tuhotel.retuertographicdesign.com"
+  ],
+  "cookies": []
+ }
+}
